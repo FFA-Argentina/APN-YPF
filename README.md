@@ -4,7 +4,6 @@ Tablero de proximidad territorial entre la red de estaciones de servicio YPF y l
 protegidas de la Administración de Parques Nacionales.
 
 **Administración de Parques Nacionales** — Dirección Nacional de Uso Público · Dirección de Concesiones
-Juan Salvi, Director · Fernando Fascie, Asesor de Proyecto
 
 ---
 
@@ -18,9 +17,14 @@ protegida, azul que es red YPF sin vínculo territorial.
 - Radio de análisis regulable entre 10 y 300 km; las franjas se recalculan solas.
 - Para las dependencias que quedan sin estaciones dentro del radio, informa la distancia y la
   localidad de la más próxima, y la dibuja en el mapa unida por una traza.
-- Desglose por provincia, ranking de cobertura y exportación a CSV.
+- Desglose por provincia y ranking de cobertura.
 - Modo nocturno y diurno.
-- Carga de datos propios por CSV en ambas capas.
+- Mapa con encuadre fijo en Argentina: es el zoom mínimo y el límite de desplazamiento
+  (`ARGENTINA` y `encuadrar()` en `index.html`).
+- Botón **Parques en Full**: dos diapositivas a pantalla completa sobre la venta de merchandising
+  APN en la red YPF Full. Se abren directo con `#full` al final de la dirección, se pasan con las
+  flechas y se cierran con Esc. La distancia de la primera es editable (10 a 300 km, arranca en 50)
+  y no modifica el radio del tablero.
 
 ## Publicar en GitHub Pages
 
@@ -78,9 +82,10 @@ la conexión.
 ## Estructura
 
 ```
-index.html                 Tablero completo y autónomo (387 KB)
+index.html                 Tablero y diapositivas
 manifest.webmanifest       Metadatos de instalación
 sw.js                      Service worker: caché y funcionamiento sin conexión
+media/                     Imágenes del encabezado y las diapositivas (renders 3D propios)
 icons/                     Íconos de aplicación (192, 512, recortable, iOS, favicon)
 .nojekyll                  Desactiva el procesamiento Jekyll de GitHub Pages
 ```
@@ -119,13 +124,9 @@ un servicio de ruteo; la función `hav()` en `index.html` es el único punto a s
 
 ## Actualizar los datos
 
-El botón **CSV YPF** reemplaza la capa de estaciones y **CSV APN** la de dependencias.
-Encabezados esperados: `nombre,lat,lon`, opcionalmente `localidad` y `provincia`.
-Acepta punto o coma decimal y separador `,` o `;`.
-
-El padrón vigente de la Secretaría de Energía se descarga de
-`datos.energia.gob.ar/dataset/precios-en-surtidor`; hay que renombrar las columnas
-`latitud` y `longitud` a `lat` y `lon`, y filtrar por `empresabandera = YPF`.
+Las estaciones están en la lista `YPF` y las áreas protegidas en la lista `APN`, ambas dentro de
+`index.html`. El padrón vigente se descarga de `datos.energia.gob.ar/dataset/precios-en-surtidor`,
+filtrando por `empresabandera = YPF`.
 
 ## Licencia y marcas
 

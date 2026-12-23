@@ -7,7 +7,7 @@
        zonas ya visitadas sigan viéndose sin señal.
    Al publicar una versión nueva del tablero, subir el número de VERSION. */
 
-const VERSION = 'v1';
+const VERSION = 'v5';
 const PROPIO  = `ypf-apn-propio-${VERSION}`;
 const TESELAS = `ypf-apn-teselas-${VERSION}`;
 const TECHO_TESELAS = 400;
@@ -20,7 +20,10 @@ const BASE = [
   './icons/icon-512.png',
   './icons/icon-512-maskable.png',
   './icons/apple-touch-icon.png',
-  './icons/favicon-32.png'
+  './icons/favicon-32.png',
+  './media/portada.webp',
+  './media/gondola.webp',
+  './media/mostrador.webp'
 ];
 
 self.addEventListener('install', ev => {
